@@ -1,0 +1,10 @@
+{
+  "output_folder": "~/Videos/promos",
+  "default_voice": { "provider": "elevenlabs", "voice_id": "", "name": "", "model_id": "eleven_v4" },
+  "music_folder": "",
+  "own_brand": {
+    "website": "",
+    "instagram": "",
+    "cta": ""
+  }
+}

@@ -1,0 +1,5 @@
+config.json
+node_modules/
+renders/
+.DS_Store
+__pycache__/
