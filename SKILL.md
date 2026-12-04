@@ -41,7 +41,10 @@ Every decision is a card, one stage at a time. Use the host's native question to
 
 ## Stages
 
-**1. Links, then inputs.** Start by asking, in plain text, for the business's website link and/or Instagram page (one is enough). Do nothing else until you have at least one. Then one card (prefill from `config.json` when it's the user's own business):
+**1. Instagram first, then the website, then inputs.** Before any capture, card or other question:
+1. Ask, in plain text, for the business's **Instagram page** (link or @handle). If the user has only given a website, find the Instagram link in its header or footer and ask them to confirm it ("Is this their Instagram: @handle?"), recommending yes. Don't start capture until the Instagram page is confirmed, or the user says the business has none.
+2. Then ask for the website link if you don't have it.
+3. Then one card (prefill from `config.json` when it's the user's own business):
 - Goal: enquiries / bookings / sales / awareness / an offer.
 - Call to action (optional): call, book, visit the site, DM a keyword, or none. If none, end on the logo and website.
 
@@ -53,7 +56,7 @@ Every decision is a card, one stage at a time. Use the host's native question to
 
 **3. Capture** (no card).
 - Capture into `<output>/<business-slug>/`. The HyperFrames project is created later (stage 10), because `init` needs the format.
-- Website: run the snippet in `references/brand-capture.md` in a browser in one call. Save `brand.json`. Then `bash scripts/site_assets.sh <project>/brand.json <project>/assets/site` to download the logo, fonts, large images and any videos it found.
+- Website: run the snippet in `references/brand-capture.md` in a browser in one call. Open pages without printing their whole accessibility snapshot (in the built-in browser, open an empty tab and `goto` the URL), because a full snapshot of a listings site costs tens of thousands of tokens. Save `brand.json`. Then `bash scripts/site_assets.sh <project>/brand.json <project>/assets/site` to download the logo, fonts, large images and any videos it found.
 - Instagram: open the profile in the browser, collect the first 10 post and reel links into `<project>/assets/ig/urls.txt` (yt-dlp can no longer read whole profiles), then `bash scripts/ig_pull.sh <handle> <project>/assets/ig`.
 - Add any Drive files. Build one `contact.jpg` across all sources (`ig_pull.sh` output plus `bash scripts/contact.sh <project>/assets`), look at it once, and note the best images and clips (file + seconds).
 - Write `DESIGN.md` from the template in `references/brand-capture.md`, including the reference-video notes.
