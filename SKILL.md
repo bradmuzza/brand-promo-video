@@ -94,4 +94,7 @@ Length: 15 / 30 / 45 seconds. Instagram reel (9:16, 1080×1920), web video for Y
 - Logos: never eyeball a logo. Use the SVG file, or rebuild its shapes from the SVG's exact coordinates scaled by one factor. Give logo images fixed width and height with `object-fit: contain`.
 - Cards and lists: no fixed heights on boxes that hold text; let them grow, then check they stay clear of headlines and the safe zone.
 - Keep exactly one HTML file with `data-composition-id` in the project root; move old versions out of it.
+- Footage: every `<video>` is a top-level clip with its own `id`, `data-start` and `data-duration`, never nested inside a timed scene (nested videos show the wrong frames or freeze). Put the scene's text and shading in a separate section above it, and fade both together.
+- Captions: show the approved script's words, timed by word position from `transcript.json`. Whisper mishears names ("Lance Noden" for "Lan Snowden"), so never caption from the transcript text. Merge short caption chunks so each stays on screen about 0.5 s plus 0.3 s a word.
+- Let GSAP own any property it animates: no CSS `transform` on elements whose scale or position GSAP tweens.
 - 30 fps. Brand colours must pass contrast; if they don't, put text on the brand's neutral.

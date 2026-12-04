@@ -21,7 +21,7 @@ while IFS= read -r -d '' f; do
   printf '%s\t%s\n' "$t" "$label" >> "$tmp/labels.txt"; i=$((i+1))
 done < <(find "$dir" -type f ! -name 'contact*.jpg' ! -name '*.sheet.jpg' ! -name '*.tile.jpg' ! -name '*.json' -print0 | sort -z)
 [ $i -eq 0 ] && { echo "no media in $dir"; rm -rf "$tmp"; exit 2; }
-python3 -c 'import PIL' 2>/dev/null || python3 -m pip install -q --user --break-system-packages pillow >/dev/null 2>&1 || python3 -m pip install -q --user pillow
+python3 -c 'import PIL' 2>/dev/null || python3 -m pip install -q pillow >/dev/null 2>&1 || python3 -m pip install -q --user --break-system-packages pillow >/dev/null 2>&1 || python3 -m pip install -q --user pillow
 python3 - "$tmp/labels.txt" "$out" <<'EOF'
 import sys, subprocess
 try:
